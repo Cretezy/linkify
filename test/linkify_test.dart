@@ -313,4 +313,38 @@ void main() {
       ],
     );
   });
+
+  test('Don\'t parse spaces as phone numbers', () {
+    expectListEqual(
+      linkify(
+        "                    ",
+        linkifiers: [
+          UrlLinkifier(),
+          EmailLinkifier(),
+          PhoneNumberLinkifier(),
+        ],
+      ),
+      [
+        TextElement("                    "),
+      ],
+    );
+  });
+
+  test('Parse multiple phone numbers', () {
+    expectListEqual(
+      linkify(
+        "0123456789 and 9876543210",
+        linkifiers: [
+          UrlLinkifier(),
+          EmailLinkifier(),
+          PhoneNumberLinkifier(),
+        ],
+      ),
+      [
+        PhoneNumberElement("0123456789"),
+        TextElement(" and "),
+        PhoneNumberElement("9876543210"),
+      ],
+    );
+  });
 }
