@@ -1,7 +1,7 @@
 import 'package:linkify/linkify.dart';
 
 final _phoneNumberRegex = RegExp(
-  r'^(.*?)((tel:)?[+]*[\s/0-9]{8,15})',
+  r'^(.*?)((tel:)?[+]*[0-9][\s/0-9]{6,13}[0-9])',
   caseSensitive: false,
   dotAll: true,
 );
